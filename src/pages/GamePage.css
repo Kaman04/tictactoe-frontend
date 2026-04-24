@@ -1,0 +1,246 @@
+.game-page {
+  min-height: calc(100vh - 64px);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ── Sidebar ─────────────────────────────── */
+.game-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 88px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mode-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+/* ── Room setup ───────────────────────────── */
+.room-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-setup h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.room-code-display {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.room-code-display strong {
+  color: var(--accent-o);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.room-join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.room-join-row .input-field {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.room-join-row .btn {
+  flex-shrink: 0;
+}
+
+/* ── Waiting card ────────────────────────── */
+.waiting-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+}
+
+.waiting-card p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+/* ── Players ─────────────────────────────── */
+.players-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vs-divider {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.player-card.player-active {
+  border-color: var(--border-bright);
+  background: var(--bg-elevated);
+}
+
+.player-card.player-won {
+  border-color: var(--accent-win);
+  background: rgba(255, 215, 0, 0.05);
+  box-shadow: 0 0 16px var(--accent-win-glow);
+}
+
+.player-symbol {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 900;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.symbol-x {
+  color: var(--accent-x);
+  background: rgba(255, 77, 109, 0.1);
+  text-shadow: 0 0 14px var(--accent-x-glow);
+}
+
+.symbol-o {
+  color: var(--accent-o);
+  background: rgba(77, 200, 255, 0.1);
+  text-shadow: 0 0 14px var(--accent-o-glow);
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.player-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-role {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.turn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-dot 1s ease infinite;
+}
+
+.dot-x { background: var(--accent-x); box-shadow: 0 0 8px var(--accent-x); }
+.dot-o { background: var(--accent-o); box-shadow: 0 0 8px var(--accent-o); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── Main game area ──────────────────────── */
+.game-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.board-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.game-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .game-sidebar {
+    position: static;
+    order: 2;
+  }
+
+  .game-main {
+    order: 1;
+  }
+
+  .players-panel {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .vs-divider {
+    flex-shrink: 0;
+  }
+
+  .player-card {
+    flex: 1;
+  }
+}
